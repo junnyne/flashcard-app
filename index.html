@@ -341,7 +341,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    max-height: calc(100dvh - 510px);
+    max-height: max(46vh, 180px);
     min-height: 150px;
     overflow-y: auto;
     scrollbar-width: none;
@@ -982,6 +982,209 @@
     30% { opacity: 1; }
     100% { opacity: 0; transform: translateY(-40px) scale(1.1); }
   }
+
+  /* ── SUB-TABS (trong tab Kiểm tra) ── */
+  .subtabs {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 5px;
+  }
+  .subtab {
+    flex: 1;
+    padding: 9px 4px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.76rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .subtab.active { background: var(--accent); color: #111; font-weight: 600; }
+  .quiz-mode {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+    text-align: center;
+  }
+  .quiz-mode-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.55; padding: 8px 4px 0; }
+
+  /* ── NỐI THẺ (MATCH GAME) ── */
+  .match-panel {
+    display: none;
+    width: 100%;
+    max-width: 480px;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .match-panel.active { display: flex; }
+
+  .match-stats {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .match-stat-pill {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .match-stat-pill b { color: var(--accent); font-weight: 700; }
+
+  .match-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    width: 100%;
+  }
+  .match-tile {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 10px;
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.92rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s, background 0.15s, opacity 0.3s;
+    word-break: break-word;
+    line-height: 1.3;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .match-tile:hover { border-color: var(--accent); }
+  .match-tile.selected {
+    border-color: var(--accent);
+    background: var(--accent-a15);
+    color: var(--accent);
+    transform: scale(0.96);
+  }
+  .match-tile.correct {
+    border-color: var(--green);
+    background: rgba(94,207,138,0.16);
+    color: var(--green);
+    animation: matchPop 0.3s;
+  }
+  .match-tile.wrong {
+    border-color: var(--red);
+    background: rgba(232,90,90,0.16);
+    color: var(--red);
+    animation: matchShake 0.35s;
+  }
+  .match-tile.gone { opacity: 0; transform: scale(0.8); pointer-events: none; }
+  @keyframes matchPop { 50% { transform: scale(1.08); } }
+  @keyframes matchShake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  /* ── VIẾT CÂU (SENTENCE) ── */
+  .sent-panel {
+    display: none;
+    width: 100%;
+    max-width: 480px;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .sent-panel.active { display: flex; }
+
+  .sent-word-card {
+    width: 100%;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background-image: radial-gradient(circle at 30% 20%, rgba(244,197,66,0.08), transparent 70%);
+  }
+  .sent-word {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--accent);
+    text-align: center;
+    line-height: 1.2;
+  }
+  .sent-meaning { font-size: 0.95rem; color: var(--text); text-align: center; }
+  .sent-example {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-style: italic;
+    text-align: center;
+    line-height: 1.5;
+  }
+  textarea.sent-input {
+    width: 100%;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    resize: vertical;
+    min-height: 72px;
+    transition: border-color 0.2s;
+    line-height: 1.5;
+  }
+  textarea.sent-input:focus { border-color: var(--accent); }
+  textarea.sent-input::placeholder { color: var(--muted); }
+
+  .sent-saved {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sent-saved-label {
+    font-size: 0.74rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .sent-saved-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    color: var(--text);
+    line-height: 1.45;
+    animation: slideIn 0.2s ease;
+  }
+
+  .sent-result-item {
+    width: 100%;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    text-align: left;
+  }
+  .sent-result-word { color: var(--accent); font-weight: 600; font-size: 0.88rem; }
+  .sent-result-sentence { color: var(--text); font-size: 0.84rem; line-height: 1.45; margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -1034,7 +1237,6 @@
   </div>
 
   <button class="btn btn-start" onclick="startStudy()">🚀 Bắt đầu học</button>
-  <button class="btn" style="background:var(--card-bg);border:1px solid var(--accent);color:var(--accent);font-weight:600;" onclick="startDictation()">🎧 Nghe chép (luyện nghe)</button>
 </div>
 
 <!-- STUDY PANEL -->
@@ -1095,6 +1297,37 @@
   <button class="btn" style="color:var(--muted);background:transparent;font-size:0.85rem;" onclick="backToAdd()">← Thêm từ mới</button>
 </div>
 
+<!-- QUIZ HOME PANEL (Kiểm tra: 2 sub-tab) -->
+<div class="panel" id="quizHomePanel">
+  <div class="subtabs">
+    <button class="subtab active" id="subtabType" onclick="switchQuizMode('type')">✍️ Gõ đáp án</button>
+    <button class="subtab" id="subtabMatch" onclick="switchQuizMode('match')">🔗 Nối thẻ</button>
+    <button class="subtab" id="subtabDict" onclick="switchQuizMode('dict')">🎧 Nghe chép</button>
+    <button class="subtab" id="subtabSent" onclick="switchQuizMode('sent')">✏️ Viết câu</button>
+  </div>
+
+  <div class="quiz-mode" id="quizModeType">
+    <p class="quiz-mode-desc">Nhìn nghĩa (mặt sau) và gõ lại mặt trước. Có chấm điểm và lưu vào lịch sử ôn tập.</p>
+    <button class="btn btn-start" onclick="startQuizType()">✍️ Bắt đầu kiểm tra</button>
+  </div>
+
+  <div class="quiz-mode" id="quizModeMatch" style="display:none;">
+    <p class="quiz-mode-desc">Nối mặt trước với mặt sau sao cho đúng cặp — trò chơi luyện phản xạ, có tính giờ.</p>
+    <button class="btn btn-start" onclick="startMatch()">🔗 Bắt đầu nối thẻ</button>
+  </div>
+
+  <div class="quiz-mode" id="quizModeDict" style="display:none;">
+    <p class="quiz-mode-desc">Nghe phát âm rồi gõ lại từ — luyện nghe và chính tả.</p>
+    <button class="btn btn-start" onclick="startDictation()">🎧 Bắt đầu nghe chép</button>
+  </div>
+
+  <div class="quiz-mode" id="quizModeSent" style="display:none;">
+    <p class="quiz-mode-desc">Chạm vào một từ để viết câu cho từ đó, hoặc bấm nút để viết lần lượt tất cả.</p>
+    <button class="btn btn-start" onclick="startSentence()">✏️ Viết lần lượt tất cả</button>
+    <div id="sentWordList" style="width:100%; display:flex; flex-direction:column; gap:8px; max-height:46vh; overflow-y:auto; text-align:left;"></div>
+  </div>
+</div>
+
 <!-- QUIZ PANEL -->
 <div class="study-panel" id="quizPanel">
   <div style="width:100%; display:flex; justify-content:space-between; align-items:center;">
@@ -1122,7 +1355,7 @@
     <button class="btn" style="flex:1; background:var(--card-bg); border:1px solid var(--accent); color:var(--accent); font-size:0.85rem;" onclick="hintQuiz()">💡 Gợi ý</button>
   </div>
 
-  <button class="btn" style="color:var(--muted);background:transparent;font-size:0.8rem;" onclick="backToAdd()">← Quay lại</button>
+  <button class="btn" style="color:var(--muted);background:transparent;font-size:0.8rem;" onclick="openQuizHome()">← Quay lại</button>
 </div>
 
 <!-- QUIZ RESULT PANEL -->
@@ -1173,7 +1406,7 @@
     <button class="btn" style="flex:1; background:var(--card-bg); border:1px solid var(--accent); color:var(--accent); font-size:0.85rem;" onclick="hintDict()">💡 Gợi ý</button>
   </div>
 
-  <button class="btn" style="color:var(--muted);background:transparent;font-size:0.8rem;" onclick="backToAdd()">← Quay lại</button>
+  <button class="btn" style="color:var(--muted);background:transparent;font-size:0.8rem;" onclick="openQuizHome()">← Quay lại</button>
 </div>
 
 <!-- DICTATION RESULT PANEL -->
@@ -1193,6 +1426,101 @@
   <div id="dictMissedList" style="width:100%; display:flex; flex-direction:column; gap:6px; max-height:200px; overflow-y:auto;"></div>
   <button class="btn btn-restart" onclick="restartDict()">🔁 Nghe lại</button>
   <button class="btn" style="color:var(--muted);background:transparent;font-size:0.85rem;" onclick="backToAdd()">← Thêm từ mới</button>
+</div>
+
+<!-- MATCH PANEL (NỐI THẺ) -->
+<div class="match-panel" id="matchPanel">
+  <div class="match-stats">
+    <span class="match-stat-pill">🔗 <b id="matchProgress">0/0</b></span>
+    <span class="match-stat-pill">⏱ <b id="matchTime">0s</b></span>
+    <span class="match-stat-pill">🖱 <b id="matchMoves">0</b></span>
+  </div>
+  <p style="font-size:0.8rem;color:var(--muted);text-align:center;margin:-4px 0 0;">Chạm 2 thẻ để nối mặt trước với mặt sau 👆</p>
+  <div class="match-grid" id="matchGrid"></div>
+  <button class="btn" style="width:100%;color:var(--muted);background:transparent;font-size:0.8rem;" onclick="openQuizHome()">← Quay lại</button>
+</div>
+
+<!-- MATCH RESULT PANEL -->
+<div class="result-panel" id="matchResultPanel">
+  <div class="result-emoji" id="matchResultEmoji">🎉</div>
+  <div class="result-title">Hoàn thành nối thẻ!</div>
+  <div class="result-stats">
+    <div class="stat-box">
+      <span class="stat-num green" id="matchStatTime">0s</span>
+      <span class="stat-label">⏱ Thời gian</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num" style="color:var(--accent)" id="matchStatMoves">0</span>
+      <span class="stat-label">🖱 Số lượt</span>
+    </div>
+  </div>
+  <button class="btn btn-restart" onclick="startMatch()">🔁 Chơi lại</button>
+  <button class="btn" style="color:var(--muted);background:transparent;font-size:0.85rem;" onclick="backToAdd()">← Thêm từ mới</button>
+</div>
+
+<!-- SENTENCE PANEL (VIẾT CÂU) -->
+<div class="sent-panel" id="sentPanel">
+  <div style="width:100%; display:flex; justify-content:space-between; align-items:center;">
+    <span class="direction-badge">✏️ Viết câu</span>
+    <span class="progress-label" id="sentProgressLabel">0 / 0</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="sentProgressFill" style="width:0%"></div></div>
+
+  <div class="sent-word-card">
+    <span class="card-label">Dùng từ này để viết 1 câu</span>
+    <span class="sent-word" id="sentWord">—</span>
+    <span class="sent-meaning" id="sentMeaning"></span>
+    <button class="speak-btn" id="sentSpeak" onclick="speakSent()">🔊 Nghe phát âm</button>
+    <span class="sent-example" id="sentExample" style="display:none;"></span>
+  </div>
+
+  <div style="width:100%; display:flex; flex-direction:column; gap:8px;">
+    <label style="font-size:0.8rem; color:var(--muted);">Câu của bạn:</label>
+    <textarea class="sent-input" id="sentInput" placeholder="Viết một câu có chứa từ trên..." autocomplete="off"></textarea>
+    <label style="font-size:0.8rem; color:var(--muted); margin-top:4px;">Giải thích (tuỳ chọn):</label>
+    <textarea class="sent-input" id="sentExplain" placeholder="Dịch nghĩa / giải thích câu trên..." autocomplete="off" style="min-height:56px;"></textarea>
+    <div id="sentFeedback" style="min-height:24px; font-size:0.88rem; text-align:center; padding:2px 0; word-break:break-word;"></div>
+  </div>
+
+  <div style="display:flex; gap:10px; width:100%;">
+    <button class="btn" style="flex:1; background:var(--card-bg); border:1px solid var(--accent); color:var(--accent); font-size:0.88rem;" onclick="checkSent()">✓ Lưu câu</button>
+    <button class="btn btn-add" style="flex:1; font-size:0.88rem;" onclick="nextSent()">Tiếp theo →</button>
+  </div>
+
+  <div class="sent-saved" id="sentSaved"></div>
+
+  <button class="btn" style="color:var(--muted);background:transparent;font-size:0.8rem;" onclick="openQuizHome()">← Quay lại</button>
+</div>
+
+<!-- SENTENCE RESULT PANEL -->
+<div class="result-panel" id="sentResultPanel">
+  <div class="result-emoji" id="sentResultEmoji">🎉</div>
+  <div class="result-title">Hoàn thành viết câu!</div>
+  <div class="result-stats">
+    <div class="stat-box">
+      <span class="stat-num green" id="sentStatDone">0</span>
+      <span class="stat-label">✍️ Câu đã viết</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num" style="color:var(--accent)" id="sentStatTotal">0</span>
+      <span class="stat-label">📚 Tổng từ</span>
+    </div>
+  </div>
+  <div id="sentResultList" style="width:100%; display:flex; flex-direction:column; gap:6px; max-height:260px; overflow-y:auto;"></div>
+  <button class="btn btn-restart" onclick="startSentence()">🔁 Viết lại</button>
+  <button class="btn" style="color:var(--muted);background:transparent;font-size:0.85rem;" onclick="backToAdd()">← Thêm từ mới</button>
+</div>
+
+<!-- WORD DETAIL PANEL (read-only) -->
+<div class="sent-panel" id="wordDetailPanel">
+  <div style="width:100%; display:flex; align-items:center;">
+    <span class="direction-badge">📄 Chi tiết từ</span>
+  </div>
+  <div class="sent-word-card" id="wordDetailBody" style="align-items:stretch; text-align:left; gap:12px;"></div>
+  <div style="display:flex; gap:10px; width:100%;">
+    <button class="btn" style="flex:1; background:var(--card-bg); border:1px solid var(--border); color:var(--muted);" onclick="openQuizHome()">← Quay lại</button>
+    <button class="btn btn-add" style="flex:1;" id="wordDetailWriteBtn">✏️ Viết câu</button>
+  </div>
 </div>
 
 <!-- HISTORY PANEL -->
@@ -1330,7 +1658,7 @@
       <div class="help-section-title">Các tab chính</div>
       <div class="help-row"><span class="help-icon">➕</span><span><b>Thêm từ</b> — Nhập từ vựng mặt trước / mặt sau. Có thể tải file .txt hoặc .json.</span></div>
       <div class="help-row"><span class="help-icon">📖</span><span><b>Học</b> — Lật thẻ, nghe phát âm, đánh giá Đã nhớ / Chưa nhớ.</span></div>
-      <div class="help-row"><span class="help-icon">✍️</span><span><b>Kiểm tra</b> — Gõ đáp án cho từ vừa học. Kết quả cập nhật lịch ôn tập.</span></div>
+      <div class="help-row"><span class="help-icon">✍️</span><span><b>Kiểm tra</b> — 4 chế độ: Gõ đáp án, Nối thẻ, Nghe chép, Viết câu. Chọn ở thanh bên trong.</span></div>
       <div class="help-row"><span class="help-icon">📋</span><span><b>Lịch sử</b> — Xem lịch sử và ôn tập nhanh.</span></div>
     </div>
 
@@ -1564,15 +1892,7 @@
       return;
     }
     if (tab === 'quiz') {
-      if (quizDone) {
-        hideAll();
-        document.getElementById('quizResultPanel').classList.add('active');
-        document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===2));
-      } else if (knownWords.length > 0) {
-        startQuiz(knownWords, true);
-      } else {
-        showToast('Hãy hoàn thành học trước rồi mới kiểm tra!');
-      }
+      openQuizHome();
       return;
     }
     if (tab === 'history') {
@@ -1666,6 +1986,7 @@
   document.getElementById('inputEN').addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('inputVI').focus(); });
   document.getElementById('quizInput').addEventListener('keydown', e => { if(e.key==='Enter') checkQuiz(); });
   document.getElementById('dictInput').addEventListener('keydown', e => { if(e.key==='Enter') checkDict(); });
+  document.getElementById('sentInput').addEventListener('keydown', e => { if(e.key==='Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); checkSent(); } });
   document.getElementById('newDeckName').addEventListener('keydown', e => { if(e.key==='Enter') confirmNewDeck(); });
   document.getElementById('editVI').addEventListener('keydown', e => { if(e.key==='Enter') confirmEdit(); });
   document.getElementById('editEN').addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('editVI').focus(); });
@@ -1776,6 +2097,69 @@
     renderList();
     closeEditModal();
     showToast('Đã lưu');
+  }
+
+  // ── CHI TIẾT TỪ ──
+  let detailIdx = -1;
+
+  function openWordDetail(i) {
+    detailIdx = i;
+    const w    = words[i];
+    const deck = getActiveDeck();
+    const fl   = getLang(deck.frontLang);
+    const bl   = getLang(deck.backLang);
+    let html = '';
+    html += `<div style="display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center;">`;
+    html += `<span style="font-size:0.68rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);">${escapeHtml(fl.label)}</span>`;
+    html += `<span style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--accent);line-height:1.2;word-break:break-word;">${escapeHtml(w.en)}</span>`;
+    if (w.phonetic || w.pos) {
+      html += `<span style="font-size:0.85rem;color:var(--muted);">${escapeHtml(w.phonetic || '')}${w.pos ? `  ·  ${escapeHtml(w.pos)}` : ''}</span>`;
+    }
+    html += `<button class="speak-btn" style="margin-top:4px;" onclick="speakDetail()">🔊 Nghe phát âm</button>`;
+    html += `</div>`;
+    html += `<div style="height:1px;background:var(--border);"></div>`;
+    html += `<div style="display:flex;flex-direction:column;gap:4px;">`;
+    html += `<span style="font-size:0.68rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);">${escapeHtml(bl.label)}</span>`;
+    html += `<span style="font-size:1.05rem;color:var(--text);word-break:break-word;">${escapeHtml(w.vi)}</span>`;
+    html += `</div>`;
+    if (w.example) {
+      html += `<div style="font-size:0.85rem;color:var(--muted);font-style:italic;line-height:1.5;">"${escapeHtml(w.example)}"</div>`;
+    }
+    if (w.synonyms && w.synonyms.length) {
+      html += `<div style="font-size:0.82rem;color:var(--text);"><b style="color:var(--accent);">Đồng nghĩa:</b> ${escapeHtml(w.synonyms.join(', '))}</div>`;
+    }
+    if (w.sentences && w.sentences.length) {
+      html += `<div style="height:1px;background:var(--border);"></div>`;
+      html += `<div class="sent-saved-label">📝 Câu đã viết (${w.sentences.length})</div>`;
+      html += w.sentences.map((s, si) => `<div class="sent-saved-item" style="display:flex;align-items:flex-start;gap:8px;">${sentenceRow(s, '0.82rem')}<button onclick="deleteSentence(${i}, ${si})" title="Xoá câu" style="background:transparent;border:none;color:var(--red);cursor:pointer;font-size:0.95rem;line-height:1;flex-shrink:0;padding:2px 4px;">✕</button></div>`).join('');
+    }
+    if (w.addedAt) {
+      html += `<div style="font-size:0.72rem;color:var(--muted);margin-top:2px;">📅 Thêm ngày: ${escapeHtml(w.addedAt)}</div>`;
+    }
+    document.getElementById('wordDetailBody').innerHTML = html;
+    document.getElementById('wordDetailWriteBtn').onclick = () => openSentWrite(i);
+    hideAll();
+    document.getElementById('wordDetailPanel').classList.add('active');
+    document.querySelectorAll('.tab').forEach((t, idx) => t.classList.toggle('active', idx === 2));
+  }
+
+  function speakDetail() {
+    if (detailIdx < 0) return;
+    speak(words[detailIdx].en, getActiveDeck().frontLang);
+  }
+
+  function deleteSentence(wordIdx, sentIdx) {
+    const w = words[wordIdx];
+    if (!w || !w.sentences) return;
+    w.sentences.splice(sentIdx, 1);
+    if (w.sentences.length === 0) delete w.sentences;
+    saveWords();
+    // Nếu đang mở màn chi tiết đúng từ này thì làm mới
+    const panel = document.getElementById('wordDetailPanel');
+    if (panel.classList.contains('active') && detailIdx === wordIdx) {
+      openWordDetail(wordIdx);
+    }
+    showToast('Đã xoá câu');
   }
 
   // ── THEME ──
@@ -2006,6 +2390,37 @@
   function goToQuiz() { startQuiz(knownWords, true); }
   function restart()  { startStudy(); }
 
+  // ── QUIZ HOME (2 sub-tab: Gõ đáp án / Nối thẻ) ──
+  let currentQuizMode = 'type';
+
+  function openQuizHome() {
+    clearInterval(matchTimerInt);
+    hideAll();
+    document.getElementById('quizHomePanel').classList.add('active');
+    document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===2));
+    switchQuizMode(currentQuizMode);
+  }
+
+  function switchQuizMode(mode) {
+    currentQuizMode = mode;
+    const map = {
+      type:  { tab: 'subtabType',  pane: 'quizModeType'  },
+      match: { tab: 'subtabMatch', pane: 'quizModeMatch' },
+      dict:  { tab: 'subtabDict',  pane: 'quizModeDict'  },
+      sent:  { tab: 'subtabSent',  pane: 'quizModeSent'  },
+    };
+    Object.keys(map).forEach(m => {
+      document.getElementById(map[m].tab).classList.toggle('active', m === mode);
+      document.getElementById(map[m].pane).style.display = m === mode ? 'flex' : 'none';
+    });
+    if (mode === 'sent') renderSentWordList();
+  }
+
+  function startQuizType() {
+    if (words.length === 0) { showToast('Chưa có từ nào để kiểm tra!'); return; }
+    startQuiz(words.map(w => ({ en: w.en, vi: w.vi })));
+  }
+
   // ── QUIZ ──
   function startQuiz(wordsToTest, isSR = false) {
     if (!wordsToTest || wordsToTest.length === 0) { showToast('Chưa có từ nào để kiểm tra!'); return; }
@@ -2165,7 +2580,7 @@
     dictCurrent = 0; dictRight = 0; dictWrong = 0; dictMissed = []; dictAnswered = false;
     hideAll();
     document.getElementById('dictPanel').classList.add('active');
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===2));
     showDictCard();
   }
 
@@ -2274,6 +2689,317 @@
   }
 
   function restartDict() { startDictation(); }
+
+  // ── NỐI THẺ (MATCH GAME) ──
+  let matchAll = [], matchBatchIdx = 0, matchBatchTotal = 0;
+  let matchTiles = [], matchSelected = null, matchFound = 0, matchMoves = 0;
+  let matchPairs = 0, matchStart = 0, matchTimerInt = null, matchLock = false;
+  const MATCH_MAX_PAIRS = 6;
+
+  function startMatch() {
+    if (words.length < 2) { showToast('Cần ít nhất 2 từ để chơi nối thẻ!'); return; }
+    matchAll = shuffle(words.map(w => ({ en: w.en, vi: w.vi })));
+    matchBatchTotal = Math.ceil(matchAll.length / MATCH_MAX_PAIRS);
+    matchBatchIdx = 0;
+    matchMoves = 0;
+    matchStart = Date.now();
+    hideAll();
+    document.getElementById('matchPanel').classList.add('active');
+    document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===2));
+    startMatchTimer();
+    loadMatchBatch();
+  }
+
+  // Nạp một đợt (tối đa MATCH_MAX_PAIRS cặp)
+  function loadMatchBatch() {
+    const deck   = getActiveDeck();
+    const start  = matchBatchIdx * MATCH_MAX_PAIRS;
+    const chosen = matchAll.slice(start, start + MATCH_MAX_PAIRS);
+    matchPairs = chosen.length;
+    matchTiles = [];
+    chosen.forEach((w, idx) => {
+      matchTiles.push({ id: idx, side: 'front', text: w.en, lang: deck.frontLang });
+      matchTiles.push({ id: idx, side: 'back',  text: w.vi, lang: deck.backLang });
+    });
+    matchTiles = shuffle(matchTiles);
+    matchSelected = null; matchFound = 0; matchLock = false;
+    renderMatch();
+  }
+
+  function renderMatch() {
+    const grid = document.getElementById('matchGrid');
+    grid.innerHTML = '';
+    matchTiles.forEach((t, i) => {
+      const el = document.createElement('div');
+      el.className = 'match-tile';
+      el.textContent = t.text;
+      el.dataset.i = i;
+      el.onclick = () => matchTap(i);
+      grid.appendChild(el);
+    });
+    updateMatchStats();
+  }
+
+  function startMatchTimer() {
+    clearInterval(matchTimerInt);
+    matchTimerInt = setInterval(() => {
+      const s = Math.floor((Date.now() - matchStart) / 1000);
+      const el = document.getElementById('matchTime');
+      if (el) el.textContent = s + 's';
+    }, 250);
+  }
+
+  function updateMatchStats() {
+    const batchInfo = matchBatchTotal > 1 ? `Đợt ${matchBatchIdx + 1}/${matchBatchTotal} · ` : '';
+    document.getElementById('matchProgress').textContent = `${batchInfo}${matchFound}/${matchPairs}`;
+    document.getElementById('matchMoves').textContent = matchMoves;
+  }
+
+  function matchTap(i) {
+    if (matchLock) return;
+    const tile = matchTiles[i];
+    if (tile.done) return;
+    const el = document.querySelector(`.match-tile[data-i="${i}"]`);
+    speak(tile.text, tile.lang);
+
+    if (matchSelected === null) {
+      matchSelected = i;
+      el.classList.add('selected');
+      return;
+    }
+    if (matchSelected === i) {
+      el.classList.remove('selected');
+      matchSelected = null;
+      return;
+    }
+
+    const a   = matchTiles[matchSelected];
+    const elA = document.querySelector(`.match-tile[data-i="${matchSelected}"]`);
+    matchMoves++;
+
+    if (a.id === tile.id && a.side !== tile.side) {
+      a.done = tile.done = true;
+      elA.classList.remove('selected');
+      elA.classList.add('correct');
+      el.classList.add('correct');
+      matchFound++;
+      matchSelected = null;
+      updateMatchStats();
+      setTimeout(() => { elA.classList.add('gone'); el.classList.add('gone'); }, 350);
+      if (matchFound === matchPairs) finishMatch();
+    } else {
+      matchLock = true;
+      elA.classList.remove('selected');
+      elA.classList.add('wrong');
+      el.classList.add('wrong');
+      updateMatchStats();
+      setTimeout(() => {
+        elA.classList.remove('wrong');
+        el.classList.remove('wrong');
+        matchSelected = null;
+        matchLock = false;
+      }, 500);
+    }
+  }
+
+  function finishMatch() {
+    recordStudyDay();
+    matchBatchIdx++;
+    // Còn đợt tiếp theo → nạp đợt sau
+    if (matchBatchIdx < matchBatchTotal) {
+      setTimeout(() => {
+        showToast(`✓ Xong đợt ${matchBatchIdx}/${matchBatchTotal} — tiếp đợt sau! 🎯`);
+        loadMatchBatch();
+      }, 550);
+      return;
+    }
+    // Đã xong tất cả các đợt
+    clearInterval(matchTimerInt);
+    const secs = Math.floor((Date.now() - matchStart) / 1000);
+    setTimeout(() => {
+      hideAll();
+      document.getElementById('matchResultPanel').classList.add('active');
+      document.getElementById('matchStatTime').textContent  = secs + 's';
+      document.getElementById('matchStatMoves').textContent = matchMoves;
+      const acc = matchMoves ? Math.round(matchAll.length / matchMoves * 100) : 100;
+      document.getElementById('matchResultEmoji').textContent = acc >= 80 ? '🏆' : acc >= 50 ? '💪' : '🎯';
+      setTimeout(maybeCelebrateStreak, 450);
+    }, 500);
+  }
+
+  // ── VIẾT CÂU (SENTENCE) ──
+  let sentQueue = [], sentCurrent = 0, sentDone = 0;
+
+  // Danh sách từ trong sub-tab Viết câu (EN trên, VI dưới) — chạm để viết câu
+  function renderSentWordList() {
+    const box = document.getElementById('sentWordList');
+    if (!box) return;
+    if (words.length === 0) {
+      box.innerHTML = '<p class="quiz-mode-desc" style="padding:4px 0;">Chưa có từ nào. Hãy thêm từ ở tab Thêm từ.</p>';
+      return;
+    }
+    box.innerHTML = words.map((w, i) => {
+      const badge = (w.sentences && w.sentences.length)
+        ? `<span style="font-size:0.72rem;color:var(--green);flex-shrink:0;margin-left:8px;">✍️ ${w.sentences.length}</span>` : '';
+      return `<div class="word-item" onclick="openWordDetail(${i})" style="cursor:pointer;" title="Xem chi tiết">
+        <div class="word-pair">
+          <span class="word-en">${escapeHtml(w.en)}</span>
+          <span class="word-vi">${escapeHtml(w.vi)}</span>
+        </div>
+        ${badge}
+      </div>`;
+    }).join('');
+  }
+
+  function startSentence() {
+    if (words.length === 0) { showToast('Bạn chưa thêm từ nào!'); return; }
+    openSentWrite(0);
+  }
+
+  // Mở màn viết câu, bắt đầu tại từ thứ i (theo đúng thứ tự danh sách)
+  function openSentWrite(i) {
+    if (words.length === 0) { showToast('Bạn chưa thêm từ nào!'); return; }
+    sentQueue = words.map(w => ({ en: w.en, vi: w.vi, example: w.example || '' }));
+    sentCurrent = i;
+    sentDone = 0;
+    hideAll();
+    document.getElementById('sentPanel').classList.add('active');
+    document.querySelectorAll('.tab').forEach((t, idx) => t.classList.toggle('active', idx === 2));
+    showSentCard();
+  }
+
+  function speakSent() {
+    const item = sentQueue[sentCurrent]; if (!item) return;
+    speak(item.en, getActiveDeck().frontLang);
+    const btn = document.getElementById('sentSpeak');
+    btn.classList.add('speaking'); btn.textContent = '🔊 Đang phát...';
+    setTimeout(() => { btn.classList.remove('speaking'); btn.textContent = '🔊 Nghe phát âm'; }, 2000);
+  }
+
+  function showSentCard() {
+    if (sentCurrent >= sentQueue.length) { showSentResult(); return; }
+    const item = sentQueue[sentCurrent];
+    document.getElementById('sentWord').textContent    = item.en;
+    document.getElementById('sentMeaning').textContent = item.vi;
+    const exEl = document.getElementById('sentExample');
+    if (item.example) { exEl.textContent = `Ví dụ mẫu: "${item.example}"`; exEl.style.display = ''; }
+    else { exEl.style.display = 'none'; }
+    document.getElementById('sentInput').value = '';
+    document.getElementById('sentExplain').value = '';
+    document.getElementById('sentFeedback').textContent = '';
+    const total = sentQueue.length;
+    document.getElementById('sentProgressFill').style.width = (sentCurrent / total * 100) + '%';
+    document.getElementById('sentProgressLabel').textContent = `${sentCurrent + 1} / ${total}`;
+    renderSavedSentences(item.en);
+    setTimeout(() => document.getElementById('sentInput').focus(), 100);
+  }
+
+  function renderSavedSentences(en) {
+    const box = document.getElementById('sentSaved');
+    const w   = words.find(x => x.en === en);
+    const list = (w && w.sentences) ? w.sentences : [];
+    if (list.length === 0) { box.innerHTML = ''; return; }
+    box.innerHTML = '<span class="sent-saved-label">Câu đã lưu cho từ này</span>' +
+      list.map(s => `<div class="sent-saved-item" style="display:flex;align-items:flex-start;">${sentenceRow(s, '0.78rem')}</div>`).join('');
+  }
+
+  // Xổ / thu gọn phần giải thích của một câu
+  function toggleExplain(btn) {
+    const wrap = btn.closest('.exp-wrap');
+    if (!wrap) return;
+    const body = wrap.querySelector('.exp-body');
+    if (!body) return;
+    const willOpen = (body.style.display === 'none' || !body.style.display);
+    body.style.display = willOpen ? 'block' : 'none';
+    btn.textContent = willOpen ? '▾' : '▸';
+  }
+
+  // Dựng HTML một câu đã lưu (câu + nút xổ giải thích). expSize: cỡ chữ giải thích.
+  function sentenceRow(s, expSize) {
+    const hasExp = !!s.explain;
+    const arrow = hasExp
+      ? `<button onclick="toggleExplain(this)" title="Xem giải thích" style="background:transparent;border:none;color:var(--accent);cursor:pointer;font-size:0.95rem;line-height:1;flex-shrink:0;padding:0 2px;">▸</button>` : '';
+    const body = hasExp
+      ? `<div class="exp-body" style="display:none;color:var(--muted);font-size:${expSize};margin-top:4px;">💬 ${escapeHtml(s.explain)}</div>` : '';
+    return `<div class="exp-wrap" style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span style="flex:1;min-width:0;word-break:break-word;">${escapeHtml(s.text)}</span>
+        ${arrow}
+      </div>
+      ${body}
+    </div>`;
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, c =>
+      ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
+  function saveSentence(en, text, explain) {
+    const w = words.find(x => x.en === en);
+    if (!w) return;
+    if (!w.sentences) w.sentences = [];
+    w.sentences.push({ text, explain: explain || '', at: new Date().toISOString().slice(0, 10) });
+    saveWords();
+  }
+
+  // Lưu câu hiện tại nếu có nội dung. Trả về true nếu đã lưu.
+  function commitSent() {
+    const item = sentQueue[sentCurrent];
+    const raw  = document.getElementById('sentInput').value.trim();
+    const exp  = document.getElementById('sentExplain').value.trim();
+    if (!raw) return false;
+    saveSentence(item.en, raw, exp);
+    sentDone++;
+    recordStudyDay();
+    return true;
+  }
+
+  function checkSent() {
+    const item = sentQueue[sentCurrent];
+    const fb   = document.getElementById('sentFeedback');
+    if (!commitSent()) { fb.textContent = 'Hãy viết một câu trước nhé ✍️'; fb.style.color = 'var(--muted)'; return; }
+    fb.textContent = '✓ Đã lưu câu! 🎉';
+    fb.style.color = 'var(--green)';
+    document.getElementById('sentInput').value = '';
+    document.getElementById('sentExplain').value = '';
+    renderSavedSentences(item.en);
+  }
+
+  function nextSent() {
+    commitSent();              // tự lưu nếu có nội dung
+    sentCurrent++;
+    showSentCard();
+  }
+
+  function showSentResult() {
+    saveWords();
+    hideAll();
+    document.getElementById('sentResultPanel').classList.add('active');
+    document.getElementById('sentStatDone').textContent  = sentDone;
+    document.getElementById('sentStatTotal').textContent = sentQueue.length;
+    const pct = sentQueue.length ? Math.round(sentDone / sentQueue.length * 100) : 0;
+    document.getElementById('sentResultEmoji').textContent = pct >= 80 ? '🏆' : pct >= 50 ? '💪' : '✍️';
+    const listEl = document.getElementById('sentResultList');
+    listEl.innerHTML = '';
+    const withSent = words.filter(w => w.sentences && w.sentences.length > 0);
+    if (withSent.length > 0) {
+      const title = document.createElement('p');
+      title.textContent = '📝 Các câu bạn đã viết:';
+      title.style.cssText = 'color:var(--muted);font-size:0.8rem;margin-bottom:2px;text-align:left;';
+      listEl.appendChild(title);
+      withSent.forEach(w => {
+        w.sentences.forEach(s => {
+          const row = document.createElement('div');
+          row.className = 'sent-result-item';
+          row.innerHTML = `<div class="sent-result-word">${escapeHtml(w.en)}</div>` +
+                          `<div class="sent-result-sentence">${escapeHtml(s.text)}${s.explain ? `<div style="color:var(--muted);font-size:0.78rem;margin-top:2px;">💬 ${escapeHtml(s.explain)}</div>` : ''}</div>`;
+          listEl.appendChild(row);
+        });
+      });
+    }
+    setTimeout(maybeCelebrateStreak, 450);
+  }
 
   // ── HISTORY ──
   function saveHistory(right, wrong, total, wordKeys) {
@@ -2395,22 +3121,32 @@
     const reader = new FileReader();
     reader.onload = (e) => {
       try {
-        const content  = e.target.result;
+        const content  = e.target.result.replace(/^﻿/, ''); // bỏ BOM nếu có
         let imported   = [];
         if (file.name.endsWith('.json')) {
           const parsed = JSON.parse(content);
           if (!Array.isArray(parsed)) throw new Error('invalid');
-          imported = parsed.filter(w => w.en && w.vi).map(w => ({
-            en: String(w.en).trim(), vi: String(w.vi).trim(), addedAt: w.addedAt || null
-          }));
+          imported = parsed
+            .map(w => ({
+              en: String(w.en ?? w.front ?? w.term ?? w.word ?? '').trim(),
+              vi: String(w.vi ?? w.back ?? w.definition ?? w.meaning ?? '').trim(),
+              addedAt: w.addedAt || null
+            }))
+            .filter(w => w.en && w.vi);
         } else {
-          const lines = content.split('\n').filter(l => l.trim());
+          const lines = content.split(/\r?\n/).filter(l => l.trim());
           for (const line of lines) {
-            const parts  = line.split('|');
-            if (parts.length >= 2) {
-              const addedAt = parts[2]?.trim().match(/^\d{4}-\d{2}-\d{2}$/) ? parts[2].trim() : null;
-              imported.push({ en: parts[0].trim(), vi: parts[1].trim(), addedAt });
-            }
+            // Nhận nhiều dấu phân cách: | , tab , ; , dấu phẩy
+            let sep = null;
+            for (const s of ['|', '\t', ';', ',']) { if (line.includes(s)) { sep = s; break; } }
+            if (!sep) continue; // dòng không có dấu phân cách (thiếu nghĩa) → bỏ qua
+            const parts   = line.split(sep);
+            if (parts.length < 2) continue;
+            const dateCol = parts[2]?.trim().match(/^\d{4}-\d{2}-\d{2}$/) ? parts[2].trim() : null;
+            const en = parts[0].trim();
+            // Nếu cột 3 là ngày → nghĩa là cột 2; nếu không → gộp phần còn lại (giữ dấu phẩy trong nghĩa)
+            const vi = (dateCol ? parts[1] : parts.slice(1).join(sep)).trim();
+            if (en && vi) imported.push({ en, vi, addedAt: dateCol });
           }
         }
         let added = 0;
@@ -2433,13 +3169,14 @@
 
   // ── SHARED ──
   function hideAll() {
-    ['addPanel','studyPanel','quizPanel','resultPanel','quizResultPanel','dictPanel','dictResultPanel','historyPanel'].forEach(id => {
+    ['addPanel','studyPanel','quizHomePanel','quizPanel','resultPanel','quizResultPanel','dictPanel','dictResultPanel','matchPanel','matchResultPanel','sentPanel','sentResultPanel','wordDetailPanel','historyPanel'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.classList.remove('active');
     });
   }
 
   function backToAdd() {
+    clearInterval(matchTimerInt);
     hideAll();
     document.getElementById('addPanel').classList.add('active');
     document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===0));
