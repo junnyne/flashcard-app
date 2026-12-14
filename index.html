@@ -2133,9 +2133,6 @@
       html += `<div class="sent-saved-label">📝 Câu đã viết (${w.sentences.length})</div>`;
       html += w.sentences.map((s, si) => `<div class="sent-saved-item" style="display:flex;align-items:flex-start;gap:8px;">${sentenceRow(s, '0.82rem')}<button onclick="deleteSentence(${i}, ${si})" title="Xoá câu" style="background:transparent;border:none;color:var(--red);cursor:pointer;font-size:0.95rem;line-height:1;flex-shrink:0;padding:2px 4px;">✕</button></div>`).join('');
     }
-    if (w.addedAt) {
-      html += `<div style="font-size:0.72rem;color:var(--muted);margin-top:2px;">📅 Thêm ngày: ${escapeHtml(w.addedAt)}</div>`;
-    }
     document.getElementById('wordDetailBody').innerHTML = html;
     document.getElementById('wordDetailWriteBtn').onclick = () => openSentWrite(i);
     hideAll();
